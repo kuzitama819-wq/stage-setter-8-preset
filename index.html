@@ -990,19 +990,45 @@
   .rail-check-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px 6px;
+    gap: 4px;
   }
-  .rail-check-lbl {
+  .rail-sec-btn {
+    border: 1px solid #bcbcbc;
+    background: #ffffff;
+    color: #333333;
+    height: 24px;
+    padding: 0 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    color: #333333;
-    cursor: pointer;
-    user-select: none;
+    justify-content: space-between;
+    gap: 3px;
+    font-family: inherit;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
-  .rail-check-lbl input[type="checkbox"] {
-    background: #c8c8c8;
+  .rail-sec-btn:hover {
+    background: #eaeaea;
+    border-color: #888888;
+  }
+  .rail-sec-btn.excluded {
+    background: #ffe6e6;
+    border-color: #d63b3b;
+    color: #b51f1f;
+    font-weight: 700;
+  }
+  .rail-sec-btn.excluded:hover {
+    background: #ffd6d6;
+  }
+  .rail-sec-state {
+    font-size: 9.5px;
+    font-weight: 700;
+    opacity: 0.72;
+  }
+  .rail-sec-btn.excluded .rail-sec-state {
+    opacity: 1;
+    color: #d63b3b;
   }
   .rail-color-grid {
     display: grid;
@@ -1010,30 +1036,100 @@
     gap: 3px;
   }
   .rail-color-chip {
-    height: 20px;
-    border: 1.5px solid transparent;
+    height: 22px;
+    border: 1.5px solid rgba(0,0,0,0.18);
     cursor: pointer;
     font-size: 9.5px;
     font-weight: 700;
     color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.85);
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    transition: transform 0.1s, opacity 0.12s;
+    transition: transform 0.1s, opacity 0.12s, border-color 0.12s;
   }
-  .rail-color-chip:hover { transform: scale(1.08); }
+  .rail-color-chip:hover { transform: scale(1.08); z-index: 2; }
   .rail-color-chip.excluded {
-    opacity: 0.42;
-    border-color: #d63b3b;
+    opacity: 0.55;
+    border: 2px solid #d63b3b;
+    box-shadow: inset 0 0 0 1px #ffffff;
   }
   .rail-color-chip.excluded::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top right, transparent calc(50% - 1px), #ff3b3b, transparent calc(50% + 1px));
+    background: linear-gradient(to top right, transparent calc(50% - 1.5px), #ffffff calc(50% - 1.5px), #d63b3b 50%, #ffffff calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  }
+
+  /* Scroll lock while dragging a freebox (critical for mobile touch!) */
+  .preview-pane.is-dragging {
+    overflow: hidden !important;
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+  }
+  .preview-pane.is-dragging .sheet-wrap,
+  .preview-pane.is-dragging svg {
+    touch-action: none !important;
+  }
+
+  /* Mobile floating freebox fine-control bar */
+  .mobile-fb-bar {
+    display: none;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    background: rgba(34, 34, 36, 0.95);
+    border: 1px solid var(--accent);
+    padding: 6px 8px;
+    z-index: 20;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  .mobile-fb-bar.show {
+    display: flex;
+  }
+  .mobile-fb-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .mobile-fb-btn {
+    border: 1px solid #999999;
+    background: #333333;
+    color: #f0f0f0;
+    min-width: 32px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-fb-btn:active {
+    background: var(--accent);
+    color: #1a1a1a;
+    border-color: var(--accent);
+  }
+  .mobile-fb-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a1a1a;
+  }
+  .mobile-fb-btn.danger {
+    border-color: #d65c5c;
+    color: #ff9494;
+  }
+  @media (min-width: 981px) {
+    .mobile-fb-bar { display: none !important; }
   }
 
   /* Per-char BUMP color editor pills */
@@ -1581,6 +1677,19 @@
       <div class="sheet-wrap" id="sheetWrap"></div>
     </section>
     <div class="preview-hover-badge" id="previewHoverBadge" aria-hidden="true"></div>
+    <div class="mobile-fb-bar" id="mobileFbBar" aria-label="選択中の自由枠操作">
+      <div class="mobile-fb-group">
+        <button type="button" class="mobile-fb-btn" data-mfb-move="-5:0" aria-label="左へ">←</button>
+        <button type="button" class="mobile-fb-btn" data-mfb-move="0:-5" aria-label="上へ">↑</button>
+        <button type="button" class="mobile-fb-btn" data-mfb-move="0:5" aria-label="下へ">↓</button>
+        <button type="button" class="mobile-fb-btn" data-mfb-move="5:0" aria-label="右へ">→</button>
+      </div>
+      <div class="mobile-fb-group">
+        <button type="button" class="mobile-fb-btn primary" id="btnMfbEdit">編集</button>
+        <button type="button" class="mobile-fb-btn danger" id="btnMfbDel">削除</button>
+        <button type="button" class="mobile-fb-btn" id="btnMfbDone">完了</button>
+      </div>
+    </div>
   </div>
 
   <aside class="preview-rail" aria-label="プレビュー操作パネル">
@@ -1612,10 +1721,10 @@
         <option value="wcag">WCAG 2.1（従来方式）</option>
       </select>
       <details class="rail-detail" id="detContrastExclusions">
-        <summary><span>⚙ 補正しない対象を設定</span><span>▾</span></summary>
-        <div class="rail-sublbl">補正しない部分</div>
+        <summary><span id="contrastExclSummary">⚙ 補正しない対象を設定</span><span>▾</span></summary>
+        <div class="rail-sublbl">補正しない部分（クリックで切替）</div>
         <div class="rail-check-grid" id="contrastExcludeSections"></div>
-        <div class="rail-sublbl">補正しない色（クリックで除外）</div>
+        <div class="rail-sublbl">補正しない色（クリックで切替）</div>
         <div class="rail-color-grid" id="contrastExcludeColors"></div>
       </details>
     </div>
@@ -1846,12 +1955,12 @@
       theme: 'dark',
       fontPreset: 'tsukushi',
       fontSizes: {
-        ch1: 18,
-        ch2: 16,
-        bump: 20,
-        chases: 14,
-        controls: 16,
-        notes: 19
+        ch1: 20,
+        ch2: 18,
+        bump: 22,
+        chases: 14.5,
+        controls: 17,
+        notes: 20
       },
       unusedLabel: '使ってない',
       mode: '1x16',
@@ -2581,6 +2690,11 @@
     const isSel = !forExport && fb.id === selectedFreeBoxId;
     out.push(`<g class="freebox-group" data-freebox-id="${esc(fb.id)}">`);
 
+    // Generous invisible hit area in editor mode so narrow boxes are easy to grab on touch screens
+    if (!forExport) {
+      out.push(`<rect x="${fb.x - 8}" y="${fb.y - 8}" width="${fb.w + 16}" height="${fb.h + 16}" fill="transparent"/>`);
+    }
+
     // 8-direction arrows radiating from box edges/corners
     const len = Math.max(8, Number(fb.arrowLen) || 18);
     const diag = len * 0.74;
@@ -2657,7 +2771,8 @@
     if (isSel) {
       out.push(`<g class="editor-only-overlay">`);
       out.push(`<rect x="${fb.x - 3}" y="${fb.y - 3}" width="${fb.w + 6}" height="${fb.h + 6}" rx="5" fill="none" stroke="#ffab00" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/>`);
-      out.push(`<rect class="freebox-resize" data-resize-id="${esc(fb.id)}" x="${fb.x + fb.w - 4}" y="${fb.y + fb.h - 4}" width="11" height="11" rx="2" fill="#ffab00" stroke="#222222" stroke-width="1.4"/>`);
+      out.push(`<rect class="freebox-resize" data-resize-id="${esc(fb.id)}" x="${fb.x + fb.w - 14}" y="${fb.y + fb.h - 14}" width="32" height="32" fill="transparent"/>`);
+      out.push(`<rect class="freebox-resize" data-resize-id="${esc(fb.id)}" x="${fb.x + fb.w - 5}" y="${fb.y + fb.h - 5}" width="13" height="13" rx="2" fill="#ffab00" stroke="#222222" stroke-width="1.5"/>`);
       out.push(`</g>`);
     }
 
@@ -2711,12 +2826,12 @@
     const FONT = (FONT_PRESETS[state.fontPreset] || FONT_PRESETS.tsukushi).stack;
     const MONO = `'Consolas', 'Menlo', 'Monaco', 'Courier New', monospace`;
     const FS = {
-      ch1: Number(state.fontSizes?.ch1) || 18,
-      ch2: Number(state.fontSizes?.ch2) || 16,
-      bump: Number(state.fontSizes?.bump) || 20,
-      chases: Number(state.fontSizes?.chases) || 14,
-      controls: Number(state.fontSizes?.controls) || 16,
-      notes: Number(state.fontSizes?.notes) || 19
+      ch1: Number(state.fontSizes?.ch1) || 20,
+      ch2: Number(state.fontSizes?.ch2) || 18,
+      bump: Number(state.fontSizes?.bump) || 22,
+      chases: Number(state.fontSizes?.chases) || 14.5,
+      controls: Number(state.fontSizes?.controls) || 17,
+      notes: Number(state.fontSizes?.notes) || 20
     };
 
     const parts = [];
@@ -3322,6 +3437,18 @@
   // ==================== DRAG & RESIZE FOR FREE BOXES ====================
   let dragState = null;
 
+  function setDragScrollLock(locked) {
+    const pane = document.querySelector('.preview-pane');
+    if (pane) pane.classList.toggle('is-dragging', !!locked);
+  }
+
+  function updateMobileFbBar() {
+    const bar = document.getElementById('mobileFbBar');
+    if (!bar) return;
+    const hasSel = !!(selectedFreeBoxId && state.freeBoxes.some(b => b.id === selectedFreeBoxId));
+    bar.classList.toggle('show', hasSel);
+  }
+
   function clientToSvgPoint(svg, clientX, clientY) {
     const rect = svg.getBoundingClientRect();
     return {
@@ -3330,8 +3457,15 @@
     };
   }
 
+  // Prevent mobile browser scroll while actively dragging a freebox
+  window.addEventListener('touchmove', e => {
+    if (dragState) e.preventDefault();
+  }, { passive: false });
+
   window.addEventListener('pointermove', e => {
     if (!dragState) return;
+    if (dragState.pointerId !== undefined && e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
     const wrap = document.getElementById('sheetWrap');
     const svg = wrap.querySelector('svg');
     const fb = state.freeBoxes.find(b => b.id === dragState.boxId);
@@ -3340,7 +3474,7 @@
     const pt = clientToSvgPoint(svg, e.clientX, e.clientY);
     const dx = pt.x - dragState.startSvgX;
     const dy = pt.y - dragState.startSvgY;
-    if (Math.hypot(dx, dy) > 2) dragState.moved = true;
+    if (Math.hypot(dx, dy) > 2.5) dragState.moved = true;
 
     if (dragState.mode === 'move') {
       let mdx = dx;
@@ -3374,10 +3508,16 @@
     if (!dragState) return;
     const wasMoved = dragState.moved;
     const boxId = dragState.boxId;
+    const stage = document.querySelector('.preview-stage');
+    if (stage && dragState.pointerId !== undefined) {
+      try { stage.releasePointerCapture(dragState.pointerId); } catch (_) {}
+    }
     dragState = null;
+    setDragScrollLock(false);
     renderPreview();
     renderEditorFreeBoxes();
-    if (!wasMoved) {
+    // On desktop, clicking a freebox jumps to its editor card; on mobile, stay in preview with floating control bar
+    if (!wasMoved && !window.matchMedia('(max-width: 980px)').matches) {
       switchTab('freeboxes');
       const card = document.getElementById(`card-freebox-${boxId}`);
       if (card) {
@@ -3390,6 +3530,8 @@
 
   window.addEventListener('pointerup', finishFreeBoxDrag);
   window.addEventListener('pointercancel', finishFreeBoxDrag);
+  window.addEventListener('touchend', finishFreeBoxDrag);
+  window.addEventListener('touchcancel', finishFreeBoxDrag);
 
   function describeJumpTarget(target) {
     if (!target) return '編集';
@@ -3515,6 +3657,11 @@
       grp.addEventListener('pointerleave', () => {
         if (!dragState) hideBadge();
       });
+      // Cancel native touch scroll immediately when finger touches a freebox
+      grp.addEventListener('touchstart', e => {
+        e.stopPropagation();
+        e.preventDefault();
+      }, { passive: false });
       grp.addEventListener('pointerdown', e => {
         e.stopPropagation();
         e.preventDefault();
@@ -3530,6 +3677,7 @@
         dragState = {
           mode: isResize ? 'resize' : 'move',
           boxId,
+          pointerId: e.pointerId,
           startSvgX: pt.x,
           startSvgY: pt.y,
           origX: fb.x,
@@ -3538,8 +3686,12 @@
           origH: fb.h,
           moved: false
         };
-
-        wrap.innerHTML = buildSvg(state.theme, false);
+        setDragScrollLock(true);
+        const stage = document.querySelector('.preview-stage');
+        if (stage && e.pointerId !== undefined) {
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        updateMobileFbBar();
       });
     });
   }
@@ -3553,6 +3705,7 @@
     document.getElementById('btnThemeLight').classList.toggle('active', state.theme === 'light');
 
     attachSvgInteractions(wrap);
+    updateMobileFbBar();
     syncAllSliderFills();
     saveState();
     scheduleHistoryCommit();
@@ -4101,7 +4254,7 @@
                 </div>
               </div>
               ${buildColorPaletteHtml(ch.color, `data-ch1-color="${i}"`)}
-              ${buildItemDetailHtml(ch, { idAttr: `ch1:${i}`, defaultFs: state.fontSizes?.ch1 || 18, minFs: 8, maxFs: 30 })}
+              ${buildItemDetailHtml(ch, { idAttr: `ch1:${i}`, defaultFs: state.fontSizes?.ch1 || 20, minFs: 8, maxFs: 30 })}
             ` : `<p class="hint" style="margin:0">未使用（赤×）表示になります。</p>`}
           </div>
           <div class="card-swap-rail">
@@ -4284,7 +4437,7 @@
                 <input type="text" data-ch2-field="label" data-ch2-idx="${i}" value="${esc(ch.label)}" placeholder="例：スポットライト">
               </div>
               ${buildColorPaletteHtml(ch.color, `data-ch2-color="${i}"`)}
-              ${buildItemDetailHtml(ch, { idAttr: `ch2:${i}`, defaultFs: state.fontSizes?.ch2 || 16, minFs: 8, maxFs: 26 })}
+              ${buildItemDetailHtml(ch, { idAttr: `ch2:${i}`, defaultFs: state.fontSizes?.ch2 || 18, minFs: 8, maxFs: 26 })}
             ` : `<p class="hint" style="margin:0">未使用（赤×）表示になります。</p>`}
           </div>
           <div class="card-swap-rail">
@@ -4461,7 +4614,7 @@
                 ${perCharUi}
               </div>
               ${buildColorPaletteHtml(b.color, `data-bump-color="${i}"`)}
-              ${buildItemDetailHtml(b, { idAttr: `bump:${i}`, defaultFs: state.fontSizes?.bump || 20, minFs: 8, maxFs: 28 })}
+              ${buildItemDetailHtml(b, { idAttr: `bump:${i}`, defaultFs: state.fontSizes?.bump || 22, minFs: 8, maxFs: 28 })}
             ` : `<p class="hint" style="margin:0">未使用（赤×）表示になります。</p>`}
           </div>
           <div class="card-swap-rail">
@@ -4678,7 +4831,7 @@
               idAttr: `chase:${i}`,
               showFontSize: true,
               showColor: false,
-              defaultFs: state.fontSizes?.chases || 14,
+              defaultFs: state.fontSizes?.chases || 14.5,
               minFs: 8,
               maxFs: 24,
               summaryLabelOverride: ch.autoColors ? '文字サイズ' : '文字サイズ・カラーバー色',
@@ -4898,7 +5051,7 @@
             </div>
           </div>
           ${buildColorPaletteHtml(d.color || 'neutral', `data-ctrl-color="${item.key}"`)}
-          ${buildItemDetailHtml(d, { idAttr: `ctrl:${item.key}`, defaultFs: state.fontSizes?.controls || 16, minFs: 8, maxFs: 26 })}
+          ${buildItemDetailHtml(d, { idAttr: `ctrl:${item.key}`, defaultFs: state.fontSizes?.controls || 17, minFs: 8, maxFs: 26 })}
         </div>
       `;
     }
@@ -4928,7 +5081,7 @@
             </div>
           </div>
           ${buildColorPaletteHtml(d.color || 'neutral', `data-ctrl-color="${item.key}"`)}
-          ${buildItemDetailHtml(d, { idAttr: `ctrl:${item.key}`, defaultFs: state.fontSizes?.controls || 16, minFs: 8, maxFs: 26 })}
+          ${buildItemDetailHtml(d, { idAttr: `ctrl:${item.key}`, defaultFs: state.fontSizes?.controls || 17, minFs: 8, maxFs: 26 })}
         </div>
       `;
     }
@@ -5657,6 +5810,12 @@
     const sel = document.getElementById('selContrastMethod');
     const secWrap = document.getElementById('contrastExcludeSections');
     const colWrap = document.getElementById('contrastExcludeColors');
+    const sumEl = document.getElementById('contrastExclSummary');
+
+    const exCount = (cs.excludeSections?.length || 0) + (cs.excludeColors?.length || 0);
+    if (sumEl) {
+      sumEl.textContent = exCount > 0 ? `⚙ 補正しない対象（${exCount}件除外中）` : '⚙ 補正しない対象を設定';
+    }
 
     if (btn) {
       btn.classList.toggle('active', cs.enabled);
@@ -5669,20 +5828,23 @@
     }
 
     if (secWrap) {
+      const exclSec = new Set(cs.excludeSections || []);
       secWrap.innerHTML = CONTRAST_SECTIONS.map(s => {
-        const checked = (cs.excludeSections || []).includes(s.key);
-        return `<label class="rail-check-lbl">
-          <input type="checkbox" data-cs-exsec="${s.key}" ${checked ? 'checked' : ''}>
-          ${s.label}
-        </label>`;
+        const isEx = exclSec.has(s.key);
+        return `<button type="button" class="rail-sec-btn ${isEx ? 'excluded' : ''}" data-cs-exsec="${s.key}" title="${s.label}：${isEx ? '補正除外中（クリックで戻す）' : 'クリックで補正から除外'}">
+          <span>${s.label}</span>
+          <span class="rail-sec-state">${isEx ? '✕除外' : 'ON'}</span>
+        </button>`;
       }).join('');
       secWrap.querySelectorAll('[data-cs-exsec]').forEach(el => {
-        el.addEventListener('change', e => {
+        el.addEventListener('click', e => {
+          const key = e.currentTarget.dataset.csExsec;
           state.contrastSettings = { ...getContrastSettings() };
           const set = new Set(state.contrastSettings.excludeSections || []);
-          if (e.target.checked) set.add(e.target.dataset.csExsec);
-          else set.delete(e.target.dataset.csExsec);
+          if (set.has(key)) set.delete(key);
+          else set.add(key);
           state.contrastSettings.excludeSections = Array.from(set);
+          renderContrastRailControls();
           renderPreview();
         });
       });
@@ -5710,6 +5872,52 @@
       });
     }
   }
+
+  // Mobile floating freebox fine-control bar actions
+  document.querySelectorAll('#mobileFbBar [data-mfb-move]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!selectedFreeBoxId) return;
+      const fb = state.freeBoxes.find(b => b.id === selectedFreeBoxId);
+      if (!fb) return;
+      const [dx, dy] = btn.dataset.mfbMove.split(':').map(Number);
+      fb.x = Math.round(Math.max(4, Math.min(796 - fb.w, fb.x + dx)));
+      fb.y = Math.round(Math.max(4, Math.min(1128 - fb.h, fb.y + dy)));
+      renderPreview();
+      renderEditorFreeBoxes();
+    });
+  });
+
+  document.getElementById('btnMfbEdit')?.addEventListener('click', () => {
+    if (!selectedFreeBoxId) return;
+    switchTab('freeboxes');
+    setMobileView('editor');
+    const card = document.getElementById(`card-freebox-${selectedFreeBoxId}`);
+    if (card) {
+      requestAnimationFrame(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('highlight');
+        setTimeout(() => card.classList.remove('highlight'), 1300);
+      });
+    }
+  });
+
+  document.getElementById('btnMfbDel')?.addEventListener('click', () => {
+    if (!selectedFreeBoxId) return;
+    const idx = state.freeBoxes.findIndex(b => b.id === selectedFreeBoxId);
+    if (idx < 0) return;
+    commitHistoryNow();
+    state.freeBoxes.splice(idx, 1);
+    selectedFreeBoxId = null;
+    renderEditorFreeBoxes();
+    renderPreview();
+    commitHistoryNow();
+    showToast('自由枠を削除しました（Ctrl+Zで戻せます）');
+  });
+
+  document.getElementById('btnMfbDone')?.addEventListener('click', () => {
+    selectedFreeBoxId = null;
+    renderPreview();
+  });
 
   document.getElementById('btnContrastToggle')?.addEventListener('click', () => {
     state.contrastSettings = { ...getContrastSettings(), enabled: !getContrastSettings().enabled };
