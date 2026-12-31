@@ -55,7 +55,7 @@
     color: #d9d9d9;
     position: relative;
     z-index: 20;
-    height: 62px;
+    min-height: 74px;
   }
 
   .topbar::after {
@@ -73,14 +73,14 @@
   .brand-col {
     display: flex;
     align-items: center;
-    padding: 7px 12px;
+    padding: 8px 12px;
     overflow: hidden;
   }
 
   .brand-logo-svg {
     width: auto;
     max-width: 100%;
-    height: 42px;
+    height: 46px;
     display: block;
     user-select: none;
   }
@@ -89,28 +89,27 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 7px 12px 7px 14px;
-    gap: 4px;
+    padding: 8px 14px 8px 14px;
+    gap: 6px;
     min-width: 0;
     position: relative;
-    overflow: hidden;
   }
 
   .topbar-title-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 16px;
+    height: 18px;
     position: relative;
   }
 
   .topbar-subtitle {
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1;
-    font-weight: 500;
-    color: #cccccc;
-    letter-spacing: 0.3em;
+    font-weight: 600;
+    color: #d6d6d6;
+    letter-spacing: 0.26em;
     white-space: nowrap;
   }
 
@@ -126,9 +125,9 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
-    height: 26px;
+    min-height: 30px;
   }
 
   .toolbar-right-group {
@@ -136,7 +135,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    flex-shrink: 0;
+    flex-wrap: wrap;
   }
 
   /* Split Dark / Light Theme Switch */
@@ -146,7 +145,7 @@
     border: 1px solid #d9d9d9;
     border-radius: 0;
     overflow: hidden;
-    height: 26px;
+    height: 30px;
     flex-shrink: 0;
   }
 
@@ -155,7 +154,7 @@
     padding: 0 14px;
     height: 100%;
     background: #333333;
-    color: #9e9e9e;
+    color: #a8a8a8;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -179,7 +178,7 @@
   }
 
   .theme-switch button svg {
-    height: 12.5px;
+    height: 13.5px;
     width: auto;
     display: block;
   }
@@ -188,19 +187,19 @@
   .btn {
     border: 1px solid #d9d9d9;
     background: #333333;
-    color: #d9d9d9;
-    padding: 0 10px;
-    height: 26px;
+    color: #e5e5e5;
+    padding: 0 11px;
+    height: 30px;
     line-height: 1;
     border-radius: 0;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     transition: 0.14s;
     white-space: nowrap;
     font-family: inherit;
@@ -214,12 +213,12 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-text);
-    font-weight: 600;
+    font-weight: 700;
   }
   .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #1a1a1a; }
 
   .btn-icon-svg {
-    height: 11px;
+    height: 12px;
     width: auto;
     display: inline-block;
     flex-shrink: 0;
@@ -936,13 +935,136 @@
   .preview-rail {
     background: #f3f3f3;
     border-left: 1px solid #d4d4d4;
-    padding: 18px 12px;
+    padding: 16px 12px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     overflow-y: auto;
     min-height: 0;
     color: #333333;
+  }
+
+  .rail-select {
+    width: 100%;
+    height: 28px;
+    background: #ffffff;
+    border: 1px solid #bcbcbc;
+    color: #222222;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 6px;
+    border-radius: 0;
+    font-family: inherit;
+    outline: none;
+  }
+  .rail-select:focus { border-color: var(--accent); }
+  .rail-select option { background: #ffffff; color: #222222; }
+
+  .rail-detail {
+    border-top: 1px dashed #c8c8c8;
+    padding-top: 6px;
+    margin-top: 2px;
+  }
+  .rail-detail > summary {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #555555;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rail-detail > summary::-webkit-details-marker { display: none; }
+  .rail-detail > summary:hover { color: #111111; }
+  .rail-detail[open] > summary { color: #111111; margin-bottom: 6px; }
+
+  .rail-sublbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: #666666;
+    margin: 6px 0 4px;
+    letter-spacing: 0.04em;
+  }
+  .rail-check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 6px;
+  }
+  .rail-check-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    color: #333333;
+    cursor: pointer;
+    user-select: none;
+  }
+  .rail-check-lbl input[type="checkbox"] {
+    background: #c8c8c8;
+  }
+  .rail-color-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+  .rail-color-chip {
+    height: 20px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.1s, opacity 0.12s;
+  }
+  .rail-color-chip:hover { transform: scale(1.08); }
+  .rail-color-chip.excluded {
+    opacity: 0.42;
+    border-color: #d63b3b;
+  }
+  .rail-color-chip.excluded::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top right, transparent calc(50% - 1px), #ff3b3b, transparent calc(50% + 1px));
+  }
+
+  /* Per-char BUMP color editor pills */
+  .bump-char-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+    align-items: center;
+  }
+  .bump-char-pill {
+    border: 1px solid #888888;
+    background: rgba(0,0,0,0.22);
+    color: #efefef;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    height: 24px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+    transition: border-color 0.12s;
+  }
+  .bump-char-pill:hover { border-color: var(--accent); }
+  .bump-char-pill.active-pick { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+  /* Mobile view switcher bar (hidden on desktop) */
+  .mobile-view-bar {
+    display: none;
   }
 
   .rail-section {
@@ -1186,23 +1308,107 @@
 
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  /* Responsive */
+  /* Responsive (Tablet & Smartphone Optimized) */
+  @media (max-width: 1200px) {
+    :root { --sidebar-w: 410px; }
+    .workspace { grid-template-columns: var(--sidebar-w) 1fr 196px; }
+  }
+
   @media (max-width: 980px) {
-    body { height: auto; overflow: auto; }
-    .topbar { grid-template-columns: 1fr; }
-    .topbar::after { left: 0; }
-    .brand-logo-svg { height: 34px; }
-    .workspace { grid-template-columns: 1fr; }
-    .editor { border-right: none; border-bottom: 1px solid #222; max-height: 55vh; }
-    .preview-pane { padding: 12px; }
-    .preview-rail { border-left: none; border-top: 1px solid #d4d4d4; }
+    body {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .topbar {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .topbar::after { display: none; }
+    .brand-col {
+      padding: 6px 10px 2px;
+      justify-content: space-between;
+    }
+    .brand-logo-svg { height: 30px; }
+    .topbar-right {
+      padding: 4px 10px 8px;
+      gap: 6px;
+    }
+    .topbar-title-row { display: none; }
+    .toolbar-actions {
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .toolbar-right-group {
+      margin-left: 0;
+    }
+    .btn {
+      height: 32px;
+      padding: 0 9px;
+      font-size: 11.5px;
+    }
+    .theme-switch { height: 32px; }
+
+    .mobile-view-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #262626;
+      border-top: 1px solid #484848;
+      border-bottom: 1px solid #1a1a1a;
+      flex-shrink: 0;
+      z-index: 18;
+    }
+    .mobile-view-btn {
+      border: none;
+      border-right: 1px solid #3f3f3f;
+      background: #2b2b2b;
+      color: #cccccc;
+      height: 38px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mobile-view-btn:last-child { border-right: none; }
+    .mobile-view-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .workspace {
+      display: block;
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .editor, .preview-stage, .preview-rail {
+      display: none;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      border: none;
+      box-shadow: none;
+    }
+    body[data-mobile-view="editor"] .editor { display: flex; }
+    body[data-mobile-view="preview"] .preview-stage { display: flex; }
+    body[data-mobile-view="rail"] .preview-rail { display: flex; }
+
+    .tab-btn { height: 36px; font-size: 12px; }
+    input[type="text"], input[type="number"], select { height: 34px; font-size: 14px; }
+    textarea { font-size: 14px; }
+    .swatch { height: 26px; }
+    .palette { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .preview-pane { padding: 10px 8px 24px; }
+    .ind-corner { display: none; }
+    .preview-hover-badge { display: none; }
   }
 
   /* Print styles */
   @media print {
     @page { size: A4 portrait; margin: 0; }
     body { background: #fff !important; height: auto; overflow: visible; }
-    .topbar, .editor, .preview-rail, .preview-bg-deco, .preview-hover-badge, .drop-overlay, .toast { display: none !important; }
+    .topbar, .mobile-view-bar, .editor, .preview-rail, .preview-bg-deco, .preview-hover-badge, .drop-overlay, .toast { display: none !important; }
     .workspace { display: block; }
     .preview-stage {
       background: none !important;
@@ -1227,7 +1433,7 @@
   }
 </style>
 </head>
-<body>
+<body data-mobile-view="preview">
 
 <header class="topbar">
   <div class="brand-col">
@@ -1317,6 +1523,12 @@
   </div>
 </header>
 
+<nav class="mobile-view-bar" id="mobileViewBar" aria-label="表示切替">
+  <button type="button" class="mobile-view-btn" data-mview="editor">編集</button>
+  <button type="button" class="mobile-view-btn active" data-mview="preview">プレビュー</button>
+  <button type="button" class="mobile-view-btn" data-mview="rail">倍率・補正</button>
+</nav>
+
 <main class="workspace">
   <aside class="editor">
     <nav class="tabs" id="tabNav">
@@ -1389,6 +1601,23 @@
     <div class="rail-section">
       <div class="rail-title">自由枠</div>
       <button type="button" class="btn btn-primary" id="btnQuickAddBox">+ 自由枠を追加</button>
+    </div>
+
+    <div class="rail-section" id="railContrastSection">
+      <div class="rail-title">コントラスト補正</div>
+      <button type="button" class="btn active" id="btnContrastToggle" title="ライト／ダーク切替時の自動コントラスト補正をON/OFF">補正：ON</button>
+      <select class="rail-select" id="selContrastMethod" title="コントラスト補正アルゴリズム">
+        <option value="apca">APCA（知覚・推奨）</option>
+        <option value="apca_strong">APCA（くっきり・印刷向け）</option>
+        <option value="wcag">WCAG 2.1（従来方式）</option>
+      </select>
+      <details class="rail-detail" id="detContrastExclusions">
+        <summary><span>⚙ 補正しない対象を設定</span><span>▾</span></summary>
+        <div class="rail-sublbl">補正しない部分</div>
+        <div class="rail-check-grid" id="contrastExcludeSections"></div>
+        <div class="rail-sublbl">補正しない色（クリックで除外）</div>
+        <div class="rail-color-grid" id="contrastExcludeColors"></div>
+      </details>
     </div>
 
     <div class="rail-section">
@@ -1466,13 +1695,108 @@
     '緑': 'green',
     '青': 'blue', '藍': 'blue',
     '白': 'white',
-    '橙': 'orange', 'オ': 'orange',
+    '橙': 'orange',
     '黄': 'yellow',
-    '水': 'cyan', 'シ': 'cyan',
+    '水': 'cyan',
     '紫': 'purple',
-    '桃': 'pink', 'ピ': 'pink',
+    '桃': 'pink',
+    '暖': 'warm',
     '無': 'none', '消': 'none', '黒': 'none'
   };
+
+  // Multi-character Japanese & English color words (matched longest-first)
+  const WORD_TO_COLOR = [
+    ['ピンク', 'pink'], ['ぴんく', 'pink'],
+    ['オレンジ', 'orange'], ['おれんじ', 'orange'],
+    ['シアン', 'cyan'], ['しあん', 'cyan'],
+    ['イエロー', 'yellow'], ['いえろー', 'yellow'],
+    ['パープル', 'purple'], ['ぱーぷる', 'purple'],
+    ['マゼンタ', 'pink'], ['まぜんた', 'pink'],
+    ['グリーン', 'green'], ['ぐりーん', 'green'],
+    ['ブルー', 'blue'], ['ぶるー', 'blue'],
+    ['レッド', 'red'], ['れっど', 'red'],
+    ['ホワイト', 'white'], ['ほわいと', 'white'],
+    ['ブラック', 'none'], ['ぶらっく', 'none'],
+    ['ウォーム', 'warm'],
+    ['水色', 'cyan'], ['みずいろ', 'cyan'],
+    ['黄色', 'yellow'], ['きいろ', 'yellow'],
+    ['桃色', 'pink'], ['ももいろ', 'pink'],
+    ['紫色', 'purple'], ['むらさき', 'purple'],
+    ['赤色', 'red'], ['青色', 'blue'], ['緑色', 'green'],
+    ['白色', 'white'], ['橙色', 'orange'],
+    ['消灯', 'none'], ['無色', 'none']
+  ];
+
+  const ENG_WORD_TO_COLOR = {
+    red: 'red', green: 'green', blue: 'blue', white: 'white',
+    orange: 'orange', yellow: 'yellow', cyan: 'cyan', aqua: 'cyan',
+    purple: 'purple', violet: 'purple', pink: 'pink', magenta: 'pink',
+    warm: 'warm', amber: 'orange', off: 'none', none: 'none', black: 'none'
+  };
+
+  const ENG_INITIAL_TO_COLOR = {
+    r: 'red', g: 'green', b: 'blue', w: 'white',
+    y: 'yellow', c: 'cyan', p: 'pink', m: 'pink',
+    o: 'orange', v: 'purple', k: 'none'
+  };
+
+  // Word-first color tokenizer: fixes "ピンク"/"オレンジ"/"シアン" & supports RGB/English words
+  function tokenizeColorText(str) {
+    const tokens = [];
+    const s = String(str || '');
+    let i = 0;
+    while (i < s.length) {
+      // 1) ASCII word or color-initial run (e.g. "RGB", "rgbw", "Pink", "PAR")
+      if (/[A-Za-z]/.test(s[i])) {
+        let j = i;
+        while (j < s.length && /[A-Za-z]/.test(s[j])) j++;
+        const run = s.slice(i, j);
+        const low = run.toLowerCase();
+        if (ENG_WORD_TO_COLOR[low]) {
+          tokens.push({ text: run, color: ENG_WORD_TO_COLOR[low] });
+        } else if (Array.from(low).every(ch => ENG_INITIAL_TO_COLOR[ch])) {
+          for (const ch of run) {
+            tokens.push({ text: ch, color: ENG_INITIAL_TO_COLOR[ch.toLowerCase()] });
+          }
+        } else {
+          tokens.push({ text: run, color: null });
+        }
+        i = j;
+        continue;
+      }
+
+      // 2) Japanese multi-char color words
+      let matchedWord = null;
+      for (const [word, cKey] of WORD_TO_COLOR) {
+        if (s.startsWith(word, i)) {
+          matchedWord = { text: word, color: cKey };
+          break;
+        }
+      }
+      if (matchedWord) {
+        tokens.push(matchedWord);
+        i += matchedWord.text.length;
+        continue;
+      }
+
+      // 3) Single character (handles surrogate pairs via codePoint)
+      const cp = s.codePointAt(i);
+      const ch = String.fromCodePoint(cp);
+      tokens.push({ text: ch, color: CHAR_TO_COLOR[ch] || null });
+      i += ch.length;
+    }
+    return tokens;
+  }
+
+  function getPerCharAutoColors(str) {
+    const out = [];
+    for (const tk of tokenizeColorText(str)) {
+      for (const ch of Array.from(tk.text)) {
+        out.push({ ch, color: tk.color });
+      }
+    }
+    return out;
+  }
 
   const ARROW_DIRS = [
     { id: 'NW', sym: '↖' }, { id: 'N', sym: '↑' }, { id: 'NE', sym: '↗' },
@@ -1480,10 +1804,19 @@
     { id: 'SW', sym: '↙' }, { id: 'S', sym: '↓' }, { id: 'SE', sym: '↘' }
   ];
 
+  const CONTRAST_SECTIONS = [
+    { key: 'ch1',       label: 'CH 1-8' },
+    { key: 'ch2',       label: 'CH 9-16' },
+    { key: 'bump',      label: 'BUMP' },
+    { key: 'chases',    label: 'CHASE' },
+    { key: 'controls',  label: '卓・ボタン' },
+    { key: 'freeboxes', label: '自由枠' }
+  ];
+
   function inferChaseColors(text) {
     const found = [];
-    for (const ch of (text || '')) {
-      if (CHAR_TO_COLOR[ch]) found.push(CHAR_TO_COLOR[ch]);
+    for (const tk of tokenizeColorText(text)) {
+      if (tk.color) found.push(tk.color);
     }
     return found.slice(0, 6);
   }
@@ -1497,6 +1830,14 @@
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
     return `${y}.${m}.${day}`;
+  }
+
+  function formatDateCompact() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}${m}${day}`;
   }
 
   function createDefaultState() {
@@ -1634,7 +1975,13 @@
       showAdditiveDiagram: true,
       showCredits: true,
       savedDate: formatToday(),
-      credits: ''
+      credits: '',
+      contrastSettings: {
+        enabled: true,
+        method: 'apca',
+        excludeSections: [],
+        excludeColors: []
+      }
     };
   }
 
@@ -1758,6 +2105,13 @@
       groups9to16 = def.groups9to16;
     }
 
+    const mergedContrast = {
+      enabled: partial.contrastSettings?.enabled !== false,
+      method: ['apca', 'apca_strong', 'wcag'].includes(partial.contrastSettings?.method) ? partial.contrastSettings.method : 'apca',
+      excludeSections: Array.isArray(partial.contrastSettings?.excludeSections) ? [...partial.contrastSettings.excludeSections] : [],
+      excludeColors: Array.isArray(partial.contrastSettings?.excludeColors) ? [...partial.contrastSettings.excludeColors] : []
+    };
+
     return {
       ...def,
       ...partial,
@@ -1773,7 +2127,8 @@
       notes: Array.isArray(partial.notes) ? partial.notes : def.notes,
       showCredits: mergedShowCredits,
       savedDate: mergedSavedDate,
-      credits: mergedCredits
+      credits: mergedCredits,
+      contrastSettings: mergedContrast
     };
   }
 
@@ -1878,10 +2233,10 @@
       .replace(/"/g, '&quot;');
   }
 
-  // ==================== PERCEPTUAL CONTRAST AUTO-ADJUST (OKLab + WCAG) ====================
+  // ==================== PERCEPTUAL CONTRAST AUTO-ADJUST (APCA / WCAG + OKLCH) ====================
   const THEME_BG_RGB = {
     dark:  { r: 0x3f, g: 0x40, b: 0x42 },
-    light: { r: 0xf1, g: 0xf2, b: 0xf5 }
+    light: { r: 0xe4, g: 0xe6, b: 0xea }
   };
 
   function isValidHex(str) {
@@ -1929,6 +2284,29 @@
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   }
 
+  // APCA W3 0.0.98G-4g Perceptual Contrast (signed Lc)
+  function apcaLuminance(rgb) {
+    const r = Math.pow(rgb.r / 255, 2.4);
+    const g = Math.pow(rgb.g / 255, 2.4);
+    const b = Math.pow(rgb.b / 255, 2.4);
+    let y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b;
+    if (y < 0.022) y += Math.pow(0.022 - y, 1.414);
+    return y;
+  }
+
+  function calcApcaLc(fgRgb, bgRgb) {
+    const yTxt = apcaLuminance(fgRgb);
+    const yBg = apcaLuminance(bgRgb);
+    if (Math.abs(yBg - yTxt) < 0.0005) return 0;
+    if (yBg > yTxt) {
+      const sapc = (Math.pow(yBg, 0.56) - Math.pow(yTxt, 0.57)) * 1.14;
+      return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
+    } else {
+      const sapc = (Math.pow(yBg, 0.65) - Math.pow(yTxt, 0.62)) * 1.14;
+      return sapc > -0.1 ? 0 : (sapc + 0.027) * 100;
+    }
+  }
+
   function rgbToOklab(rgb) {
     const lr = srgbToLinear(rgb.r), lg = srgbToLinear(rgb.g), lb = srgbToLinear(rgb.b);
     const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
@@ -1969,78 +2347,112 @@
     return { r: linearToSrgb(lin.lr), g: linearToSrgb(lin.lg), b: linearToSrgb(lin.lb) };
   }
 
+  function getContrastSettings() {
+    return state?.contrastSettings || { enabled: true, method: 'apca', excludeSections: [], excludeColors: [] };
+  }
+
+  function shouldAdaptContrast({ section = '', colorKey = '', item = null } = {}) {
+    const cs = getContrastSettings();
+    if (!cs.enabled) return false;
+    if (item && item.noContrastAdapt) return false;
+    if (section && Array.isArray(cs.excludeSections) && cs.excludeSections.includes(section)) return false;
+    if (colorKey && Array.isArray(cs.excludeColors) && cs.excludeColors.includes(colorKey)) return false;
+    return true;
+  }
+
   const _adaptCache = new Map();
-  function adaptColorForTheme(hex, fromTheme, toTheme) {
+  function adaptColorForTheme(hex, fromTheme, toTheme, methodOverride) {
     if (!isValidHex(hex)) return hex;
     const norm = normalizeHex(hex);
     if (fromTheme === toTheme) return norm;
-    const cacheKey = `${norm}|${fromTheme}|${toTheme}`;
+    const method = methodOverride || getContrastSettings().method || 'apca';
+    const cacheKey = `${norm}|${fromTheme}|${toTheme}|${method}`;
     if (_adaptCache.has(cacheKey)) return _adaptCache.get(cacheKey);
 
     const srcRgb = hexToRgb(norm);
     const srcBg = THEME_BG_RGB[fromTheme] || THEME_BG_RGB.dark;
     const dstBg = THEME_BG_RGB[toTheme] || THEME_BG_RGB.light;
-    const targetCR = contrastRatio(srcRgb, srcBg);
     const lab = rgbToOklab(srcRgb);
     const dstBgLab = rgbToOklab(dstBg);
+    const srcC = Math.hypot(lab.a, lab.b);
+    const cosH = srcC > 1e-5 ? lab.a / srcC : 0;
+    const sinH = srcC > 1e-5 ? lab.b / srcC : 0;
 
-    let lo, hi;
+    // Slight chroma preservation for vivid hues when darkening onto light paper
+    const chromaBoost = (method !== 'wcag' && toTheme === 'light' && srcC > 0.03) ? 1.15 : 1.0;
+    const aWork = srcC > 1e-5 ? cosH * srcC * chromaBoost : 0;
+    const bWork = srcC > 1e-5 ? sinH * srcC * chromaBoost : 0;
+
+    let meetsTarget;
+    if (method === 'wcag') {
+      const targetCR = contrastRatio(srcRgb, srcBg);
+      meetsTarget = cand => contrastRatio(cand, dstBg) >= targetCR;
+    } else {
+      const srcAbsLc = Math.abs(calcApcaLc(srcRgb, srcBg));
+      const minLightLc = method === 'apca_strong' ? 78 : 68;
+      const minDarkLc = method === 'apca_strong' ? 66 : 58;
+      const targetLc = toTheme === 'light'
+        ? Math.min(96, Math.max(minLightLc, srcAbsLc * (method === 'apca_strong' ? 1.22 : 1.1)))
+        : Math.min(95, Math.max(minDarkLc, srcAbsLc * 0.96));
+      meetsTarget = cand => Math.abs(calcApcaLc(cand, dstBg)) >= targetLc;
+    }
+
+    let out;
     if (toTheme === 'light') {
-      // Darker than white background: lower L -> higher contrast
-      lo = 0.02;
-      hi = Math.min(0.98, dstBgLab.L);
+      let lo = 0.02;
+      let hi = Math.min(0.98, dstBgLab.L);
       for (let i = 0; i < 16; i++) {
         const mid = (lo + hi) / 2;
-        const cand = oklabToRgbGamutSafe(mid, lab.a, lab.b);
-        if (contrastRatio(cand, dstBg) >= targetCR) lo = mid;
+        const cand = oklabToRgbGamutSafe(mid, aWork, bWork);
+        if (meetsTarget(cand)) lo = mid;
         else hi = mid;
       }
-      const best = oklabToRgbGamutSafe(lo, lab.a, lab.b);
-      const out = rgbToHex(best.r, best.g, best.b);
-      _adaptCache.set(cacheKey, out);
-      return out;
+      const best = oklabToRgbGamutSafe(lo, aWork, bWork);
+      out = rgbToHex(best.r, best.g, best.b);
     } else {
-      // Lighter than dark background: higher L -> higher contrast
-      lo = Math.max(0.02, dstBgLab.L);
-      hi = 0.99;
+      let lo = Math.max(0.02, dstBgLab.L);
+      let hi = 0.99;
       for (let i = 0; i < 16; i++) {
         const mid = (lo + hi) / 2;
-        const cand = oklabToRgbGamutSafe(mid, lab.a, lab.b);
-        if (contrastRatio(cand, dstBg) >= targetCR) hi = mid;
+        const cand = oklabToRgbGamutSafe(mid, aWork, bWork);
+        if (meetsTarget(cand)) hi = mid;
         else lo = mid;
       }
-      const best = oklabToRgbGamutSafe(hi, lab.a, lab.b);
-      const out = rgbToHex(best.r, best.g, best.b);
-      _adaptCache.set(cacheKey, out);
-      return out;
+      const best = oklabToRgbGamutSafe(hi, aWork, bWork);
+      out = rgbToHex(best.r, best.g, best.b);
     }
+    _adaptCache.set(cacheKey, out);
+    return out;
   }
 
-  function getColorHex(colorKey, theme) {
+  function getColorHex(colorKey, theme, section = '', item = null) {
     const def = COLOR_DEFS[colorKey] || COLOR_DEFS.neutral;
     if (theme === 'light') {
+      if (!shouldAdaptContrast({ section, colorKey, item })) return def.dark;
       return adaptColorForTheme(def.dark, 'dark', 'light');
     }
     return def.dark;
   }
 
-  function resolveItemColor(item, theme, fallbackKey = 'neutral') {
+  function resolveItemColor(item, theme, fallbackKey = 'neutral', section = '') {
     if (item && item.customHex && isValidHex(item.customHex)) {
       const norm = normalizeHex(item.customHex);
       const baseTheme = item.customBaseTheme || 'dark';
+      if (!shouldAdaptContrast({ section, colorKey: '', item })) return norm;
       return adaptColorForTheme(norm, baseTheme, theme);
     }
-    return getColorHex((item && item.color) || fallbackKey, theme);
+    return getColorHex((item && item.color) || fallbackKey, theme, section, item);
   }
 
-  function resolveChaseBarColor(entry, theme) {
+  function resolveChaseBarColor(entry, theme, item = null) {
+    const adapt = shouldAdaptContrast({ section: 'chases', colorKey: typeof entry === 'string' ? entry : '', item });
     if (entry && typeof entry === 'object' && isValidHex(entry.hex)) {
       const norm = normalizeHex(entry.hex);
-      return { fill: adaptColorForTheme(norm, entry.baseTheme || 'dark', theme), isNone: false, isWhite: false, name: norm };
+      return { fill: adapt ? adaptColorForTheme(norm, entry.baseTheme || 'dark', theme) : norm, isNone: false, isWhite: false, name: norm };
     }
     if (typeof entry === 'string' && isValidHex(entry)) {
       const norm = normalizeHex(entry);
-      return { fill: adaptColorForTheme(norm, 'dark', theme), isNone: false, isWhite: false, name: norm };
+      return { fill: adapt ? adaptColorForTheme(norm, 'dark', theme) : norm, isNone: false, isWhite: false, name: norm };
     }
     const def = COLOR_DEFS[entry] || COLOR_DEFS.none;
     if (def.bar === 'none') return { fill: null, isNone: true, isWhite: false, name: def.name };
@@ -2154,7 +2566,7 @@
 
   // Render a single free annotation box with 8-direction arrows
   function svgFreeBox(fb, theme, P, forExport) {
-    const col = resolveItemColor(fb, theme, 'tipGreen');
+    const col = resolveItemColor(fb, theme, 'tipGreen', 'freeboxes');
     const isLight = theme === 'light';
     let fill = P.noteBg;
     let fillOp = '1';
@@ -2381,7 +2793,7 @@
       const ch = state.ch1to8[i];
       const sx = slotX(i);
       const cx = sx + slotW / 2;
-      const col = resolveItemColor(ch, theme);
+      const col = resolveItemColor(ch, theme, 'neutral', 'ch1');
       const chNum = i + 1;
       const layout = ch1BoxLayout[i];
       const coveringGroups = groupMeta1to8.filter(gm => chNum >= gm.from && chNum <= gm.to);
@@ -2476,7 +2888,7 @@
       const sx = slotX(i);
       const cx = sx + slotW / 2;
       const chNum = i + 9;
-      const col = resolveItemColor(ch, theme);
+      const col = resolveItemColor(ch, theme, 'neutral', 'ch2');
 
       parts.push(`<g class="svg-clickable" data-jump="ch2:${i}">`);
       parts.push(`<rect x="${sx}" y="408" width="${slotW}" height="206" rx="11" fill="${P.slotFill}" stroke="${P.slotStroke}" stroke-width="1.2"/>`);
@@ -2561,9 +2973,25 @@
       const sx = slotX(i) + 2;
       const bw = slotW - 4;
       const cx = sx + bw / 2;
-      const col = resolveItemColor(btn, theme);
+      const col = resolveItemColor(btn, theme, 'neutral', 'bump');
       const btnFs = getItemFontSize(btn, FS.bump);
       const lines = (btn.label || '').split(/\r?\n/);
+
+      // Render BUMP line with optional per-character/word coloring
+      const renderBumpLine = (lineStr, yPos, fsVal, charOffset) => {
+        if (!btn.perCharColor) {
+          return `<text x="${cx}" y="${yPos}" text-anchor="middle" font-size="${fsVal.toFixed(1)}" font-weight="500" fill="${col}">${esc(lineStr)}</text>`;
+        }
+        const autoChars = getPerCharAutoColors(lineStr);
+        const overrides = Array.isArray(btn.charColors) ? btn.charColors : [];
+        const tspans = autoChars.map((entry, idx) => {
+          const ov = overrides[charOffset + idx];
+          const cKey = ov || entry.color;
+          const fillHex = cKey ? getColorHex(cKey, theme, 'bump', btn) : col;
+          return `<tspan fill="${fillHex}">${esc(entry.ch)}</tspan>`;
+        }).join('');
+        return `<text x="${cx}" y="${yPos}" text-anchor="middle" font-size="${fsVal.toFixed(1)}" font-weight="500">${tspans}</text>`;
+      };
 
       parts.push(`<g class="svg-clickable" data-jump="bump:${i}">`);
       parts.push(`<rect x="${sx}" y="640" width="${bw}" height="34" rx="3" fill="${P.slotFill}" stroke="${P.boxStroke}" stroke-width="1.2"/>`);
@@ -2571,12 +2999,13 @@
         if (lines.length === 1) {
           const len = Array.from(lines[0]).length;
           const fs = Math.min(btnFs, Math.max(8, (bw - 4) / Math.max(1, len * 0.98)));
-          parts.push(`<text x="${cx}" y="${(657 + fs * 0.36).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="500" fill="${col}">${esc(lines[0])}</text>`);
+          parts.push(renderBumpLine(lines[0], (657 + fs * 0.36).toFixed(1), fs, 0));
         } else {
-          const maxLen = Math.max(1, Array.from(lines[0]).length, Array.from(lines[1]).length);
+          const len0 = Array.from(lines[0]).length;
+          const maxLen = Math.max(1, len0, Array.from(lines[1]).length);
           const fs = Math.min(btnFs, 13, Math.max(8, (bw - 4) / (maxLen * 0.98)));
-          parts.push(`<text x="${cx}" y="655" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="500" fill="${col}">${esc(lines[0])}</text>`);
-          parts.push(`<text x="${cx}" y="669" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="500" fill="${col}">${esc(lines[1])}</text>`);
+          parts.push(renderBumpLine(lines[0], '655', fs, 0));
+          parts.push(renderBumpLine(lines[1], '669', fs, len0));
         }
       }
       parts.push(`<text x="${cx}" y="690" text-anchor="middle" font-size="15" font-weight="500" fill="${btn.used !== false ? col : P.subText}">${i + 1}</text>`);
@@ -2607,7 +3036,7 @@
     // Helper for small control button (RECORD, MODE, TAP SYNC, FULL-ON, BLACKOUT, FOG)
     function renderCtrlButton(ctrlKey, ctrl, bx, by, bw, bh, labelTop = false) {
       const cx = bx + bw / 2;
-      const col = resolveItemColor(ctrl, theme);
+      const col = resolveItemColor(ctrl, theme, 'neutral', 'controls');
       const ctrlFs = getItemFontSize(ctrl, FS.controls);
       const inner = (ctrl.innerText || '').trim();
       const out = [];
@@ -2698,7 +3127,7 @@
     ];
     for (const rf of rightFaders) {
       const cx = rf.x + 22;
-      const col = resolveItemColor(rf.data, theme);
+      const col = resolveItemColor(rf.data, theme, 'neutral', 'controls');
       const faderFs = getItemFontSize(rf.data, FS.controls);
       parts.push(`<g class="svg-clickable" data-jump="controls:${rf.key}">`);
       if (rf.showTop && rf.data.label) {
@@ -2757,7 +3186,7 @@
         if (hasBar) {
           const segH = (boxH - 4) / resolvedColors.length;
           resolvedColors.forEach((ck, ci) => {
-            const cInfo = resolveChaseBarColor(ck, theme);
+            const cInfo = resolveChaseBarColor(ck, theme, ch);
             const sy = boxY + 2 + ci * segH;
             if (cInfo.isNone) {
               parts.push(`<rect x="${x + boxW - barW - 2}" y="${sy.toFixed(1)}" width="${barW}" height="${Math.max(2, segH - 0.8).toFixed(1)}" fill="${P.noneFill}" stroke="${P.barStroke}" stroke-width="0.6"/>`);
@@ -2773,22 +3202,21 @@
         const chaseFs = getItemFontSize(ch, FS.chases);
 
         if (colsText.length === 1) {
-          const chars = Array.from(colsText[0]);
+          const charEntries = getPerCharAutoColors(colsText[0]);
           const cx = x + 2 + textAreaW / 2;
           const maxH = boxH - 6;
           let fs = Math.min(chaseFs, textAreaW - 2);
           let step = fs * 1.08;
-          if (chars.length * step > maxH) {
-            const ratio = maxH / (chars.length * step);
+          if (charEntries.length * step > maxH) {
+            const ratio = maxH / (charEntries.length * step);
             fs = Math.max(7.5, fs * ratio);
-            step = maxH / chars.length;
+            step = maxH / charEntries.length;
           }
-          const totalH = (chars.length - 1) * step + fs;
+          const totalH = (charEntries.length - 1) * step + fs;
           const startY = boxY + 3 + (maxH - totalH) / 2 + fs * 0.82;
 
-          chars.forEach((chChar, ci) => {
-            const cKey = CHAR_TO_COLOR[chChar];
-            const fillCol = cKey ? getColorHex(cKey, theme) : P.text;
+          charEntries.forEach(({ ch: chChar, color: cKey }, ci) => {
+            const fillCol = cKey ? getColorHex(cKey, theme, 'chases', ch) : P.text;
             parts.push(`<text x="${cx}" y="${(startY + ci * step).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="500" fill="${fillCol}">${esc(chChar)}</text>`);
           });
         } else if (colsText.length === 2) {
@@ -2797,19 +3225,18 @@
           const maxH = boxH - 6;
           [colsText[0], colsText[1]].forEach((colStr, colIdx) => {
             const cx = colIdx === 0 ? rightX : leftX;
-            const chars = Array.from(colStr);
+            const charEntries = getPerCharAutoColors(colStr);
             let fs = Math.min(chaseFs, (textAreaW / 2) - 1);
             let step = fs * 1.06;
-            if (chars.length * step > maxH) {
-              const ratio = maxH / (chars.length * step);
+            if (charEntries.length * step > maxH) {
+              const ratio = maxH / (charEntries.length * step);
               fs = Math.max(7.5, fs * ratio);
-              step = maxH / chars.length;
+              step = maxH / charEntries.length;
             }
-            const totalH = (chars.length - 1) * step + fs;
+            const totalH = (charEntries.length - 1) * step + fs;
             const startY = boxY + 3 + (maxH - totalH) / 2 + fs * 0.82;
-            chars.forEach((chChar, ci) => {
-              const cKey = CHAR_TO_COLOR[chChar];
-              const fillCol = (colStr.length <= 3 && cKey) ? getColorHex(cKey, theme) : P.text;
+            charEntries.forEach(({ ch: chChar, color: cKey }, ci) => {
+              const fillCol = cKey ? getColorHex(cKey, theme, 'chases', ch) : P.text;
               parts.push(`<text x="${cx.toFixed(1)}" y="${(startY + ci * step).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="500" fill="${fillCol}">${esc(chChar)}</text>`);
             });
           });
@@ -3052,6 +3479,9 @@
         renderPreview();
         const [tab, sub, idx] = target.split(':');
         switchTab(tab);
+        if (window.matchMedia('(max-width: 980px)').matches) {
+          setMobileView('editor');
+        }
         if (sub !== undefined) {
           const cardId = idx !== undefined ? `card-${tab}-${sub}-${idx}` : `card-${tab}-${sub}`;
           const card = document.getElementById(cardId);
@@ -3191,6 +3621,7 @@
     const summaryTags = [];
     if (showFontSize && hasCustomFs) summaryTags.push(`<span class="detail-badge">${esc(item.fontSize)}px</span>`);
     if (showColor && hasCustomHex) summaryTags.push(`<span class="detail-badge auto">カスタム色</span>`);
+    if (item.noContrastAdapt) summaryTags.push(`<span class="detail-badge">補正OFF</span>`);
 
     const summaryLabel = summaryLabelOverride || (showFontSize && showColor
       ? '文字サイズ・色'
@@ -3240,6 +3671,12 @@
             </div>
           </div>
         ` : ''}
+        <div class="field">
+          <label class="checkbox-row">
+            <input type="checkbox" data-det-nocontrast="${esc(idAttr)}" ${item.noContrastAdapt ? 'checked' : ''}>
+            この項目はコントラスト補正を除外する
+          </label>
+        </div>
         ${extraBodyHtml}
       </details>
     `;
@@ -3378,6 +3815,16 @@
         renderPreview();
       });
     });
+
+    pane.querySelectorAll('[data-det-nocontrast]').forEach(el => {
+      el.addEventListener('change', e => {
+        const idAttr = e.target.dataset.detNocontrast;
+        const item = getItemById(idAttr);
+        if (!item) return;
+        item.noContrastAdapt = e.target.checked;
+        renderPreview();
+      });
+    });
   }
 
   function renderEditorBasic() {
@@ -3431,6 +3878,23 @@
         ` : ''}
       </div>
 
+      <div class="section-title">AI 連携（JSON プリセット生成・貼付）</div>
+      <div class="card">
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-sm btn-primary" id="btnCopyAiPrompt">AI作成用プロンプトをコピー</button>
+        </div>
+        <p class="hint">ChatGPT / Gemini / Claude に貼り付けて「CH1〜4を〇〇にして」と頼むと、そのまま読み込める JSON を出力できます。</p>
+        <details class="detail-panel" style="margin-top:8px;">
+          <summary><span>📋 JSONテキストを直接貼り付けて読み込む</span><span>▾</span></summary>
+          <div class="field">
+            <textarea id="inp-pasteJson" rows="4" placeholder='{"title": "...", "ch1to8": [...]} を貼り付け'></textarea>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-primary" id="btnApplyPastedJson">このJSONを読み込む</button>
+          </div>
+        </details>
+      </div>
+
       <div class="section-title">リセット</div>
       <div class="card">
         <div class="row" style="gap:6px;">
@@ -3455,6 +3919,66 @@
     if (creditsEl) {
       creditsEl.addEventListener('input', e => { state.credits = e.target.value; renderPreview(); });
     }
+    pane.querySelector('#btnCopyAiPrompt').addEventListener('click', async () => {
+      const promptText = [
+        'あなたは照明卓「STAGE SETTER 8」のプリセット表メーカー用 JSON ジェネレーターです。',
+        '以下の仕様に厳密に従い、JSON コードブロックのみを出力してください（省略やコメントは禁止）。',
+        '',
+        '【使用可能な color キー】',
+        'red(赤), green(緑), blue(青), white(白), orange(橙), yellow(黄), cyan(水), purple(紫), pink(桃), warm(暖), spot(茶), tipGreen(注緑), neutral(灰), none(無)',
+        '【グループ帯 colorId】teal, navy, purple, amber, crimson, slate',
+        '',
+        '【JSON 構造】',
+        '```json',
+        '{',
+        '  "title": "プリセット表のタイトル",',
+        '  "theme": "dark",',
+        '  "mode": "1x16",',
+        '  "ch1to8": [ { "used": true, "label": "赤", "color": "red", "writingMode": "vertical" } /* 8要素 */ ],',
+        '  "groups1to8": [ { "from": 1, "to": 3, "label": "グループ名", "colorId": "teal" } ],',
+        '  "ch9to16": [ { "used": false, "label": "", "color": "neutral" } /* 8要素 */ ],',
+        '  "groups9to16": [],',
+        '  "bumpButtons": [ { "used": true, "label": "赤", "color": "red", "perCharColor": false } /* 8要素 */ ],',
+        '  "chases": [ { "used": true, "text": "赤紫青", "autoColors": true, "colors": [] } /* 12要素 */ ],',
+        '  "notes": ["補足メモ1", "補足メモ2"]',
+        '}',
+        '```',
+        '',
+        '【作りたい照明構成（ここに自分の構成を書いて送信）】',
+        '- CH1〜8：',
+        '- CH9〜16：',
+        '- BUMP：',
+        '- CHASE：'
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(promptText);
+        showToast('AI作成用プロンプトをコピーしました！ChatGPTやGeminiに貼り付けて使えます');
+      } catch (e) {
+        prompt('以下をコピーしてAIに貼り付けてください:', promptText);
+      }
+    });
+
+    pane.querySelector('#btnApplyPastedJson').addEventListener('click', () => {
+      const ta = pane.querySelector('#inp-pasteJson');
+      if (!ta) return;
+      let raw = ta.value.trim();
+      if (!raw) { showToast('JSONテキストを貼り付けてください'); return; }
+      // Strip markdown ```json ... ``` fences if pasted directly from AI
+      const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fence) raw = fence[1].trim();
+      try {
+        const parsed = JSON.parse(raw);
+        commitHistoryNow();
+        state = mergeWithDefaults(parsed);
+        selectedFreeBoxId = null;
+        renderAllEditors();
+        renderPreview();
+        commitHistoryNow();
+        showToast('貼り付けたJSONを読み込みました！（Ctrl+Zで戻せます）');
+      } catch (err) {
+        showToast('JSONの形式が正しくありません。カッコの閉じ忘れ等を確認してください');
+      }
+    });
     pane.querySelector('#btnResetDefault').addEventListener('click', () => {
       if (!confirm('今の編集内容をリセットして、初期プリセットに戻しますか？')) return;
       commitHistoryNow();
@@ -3858,32 +4382,83 @@
     bindItemDetailControls(pane, id => state.ch9to16[Number(id.split(':')[1])]);
   }
 
+  let activeBumpCharPick = null; // { bumpIdx, charIdx }
+
   function renderEditorBump() {
     const pane = document.getElementById('pane-bump');
     let html = `
       ${buildFontSizeControlHtml('bump', 10, 26, 0.5)}
       <div class="section-title">BUMP BUTTONS 1〜8</div>
-      <p class="hint" style="margin-bottom:10px">「/」で2行表示（例：ハロ/ゲン）。「使用中」を外すと赤×表示になります。</p>`;
+      <p class="hint" style="margin-bottom:10px">「/」で2行表示（例：ハロ/ゲン）。「文字ごと色」をONにすると自動判定（赤青・ピンク・RGB等）＋各文字ごとの個別色指定ができます。</p>`;
 
     state.bumpButtons.forEach((b, i) => {
       const def = COLOR_DEFS[b.color] || COLOR_DEFS.neutral;
       const isUsed = b.used !== false;
+      const perChar = !!b.perCharColor;
+
+      let perCharUi = '';
+      if (isUsed && perChar) {
+        const flatText = (b.label || '').replace(/\r?\n/g, '');
+        const autoChars = getPerCharAutoColors(flatText);
+        const overrides = Array.isArray(b.charColors) ? b.charColors : [];
+        const pills = autoChars.map((entry, ci) => {
+          const ov = overrides[ci] || '';
+          const effKey = ov || entry.color || b.color || 'neutral';
+          const effHex = getColorHex(effKey, 'dark', 'bump', b);
+          const isPicked = activeBumpCharPick && activeBumpCharPick.bumpIdx === i && activeBumpCharPick.charIdx === ci;
+          return `<button type="button" class="bump-char-pill ${isPicked ? 'active-pick' : ''}" data-bump-charpick="${i}:${ci}" title="クリックでこの文字の色を選択">
+            <span class="color-dot" style="width:9px;height:9px;background:${effHex}"></span>${esc(entry.ch)}
+          </button>`;
+        }).join('');
+
+        let charPaletteHtml = '';
+        if (activeBumpCharPick && activeBumpCharPick.bumpIdx === i && activeBumpCharPick.charIdx < autoChars.length) {
+          const ci = activeBumpCharPick.charIdx;
+          const curOv = overrides[ci] || '';
+          charPaletteHtml = `
+            <div style="margin-top:6px;padding:6px 8px;border:1px dashed #777777;">
+              <div class="row" style="margin-bottom:4px;">
+                <span style="font-size:10.5px;color:var(--accent);font-weight:700;">「${esc(autoChars[ci].ch)}」(${ci + 1}文字目) の色を選択</span>
+                <button type="button" class="btn btn-sm fixed" style="height:20px;font-size:10px;padding:0 6px;" data-bump-charauto="${i}:${ci}">自動に戻す</button>
+              </div>
+              ${buildColorPaletteHtml(curOv, `data-bump-charcol="${i}:${ci}"`)}
+            </div>
+          `;
+        }
+
+        perCharUi = `
+          <div class="bump-char-row">
+            ${pills || '<span class="hint" style="margin:0;">文字を入力すると1文字ずつ色設定できます</span>'}
+          </div>
+          ${charPaletteHtml}
+        `;
+      }
+
       html += `
         <div class="card card-with-swap" id="card-bump-${i}">
           <div class="card-main">
             <div class="ch-header">
               <span class="ch-num ch-toggle" data-bump-toggle="${i}" title="クリックで使用中／未使用を切替">
-                <span class="color-dot" data-item-dot="bump:${i}" style="background:${isUsed ? (b.customHex && isValidHex(b.customHex) ? resolveItemColor(b, state.theme) : (def.bar === 'none' ? '#777' : def.bar)) : '#444'}"></span>
+                <span class="color-dot" data-item-dot="bump:${i}" style="background:${isUsed ? (b.customHex && isValidHex(b.customHex) ? resolveItemColor(b, state.theme, 'neutral', 'bump') : (def.bar === 'none' ? '#777' : def.bar)) : '#444'}"></span>
                 BUMP ${i + 1}
               </span>
-              <label class="checkbox-row">
-                <input type="checkbox" data-bump-used="${i}" ${isUsed ? 'checked' : ''}>
-                使用中
-              </label>
+              <div style="display:inline-flex;align-items:center;gap:10px;">
+                ${isUsed ? `
+                  <label class="checkbox-row" title="文字・単語ごとに自動で色分け＋個別変更">
+                    <input type="checkbox" data-bump-perchar="${i}" ${perChar ? 'checked' : ''}>
+                    文字ごと色
+                  </label>
+                ` : ''}
+                <label class="checkbox-row">
+                  <input type="checkbox" data-bump-used="${i}" ${isUsed ? 'checked' : ''}>
+                  使用中
+                </label>
+              </div>
             </div>
             ${isUsed ? `
               <div class="field">
-                <input type="text" data-bump-label="${i}" value="${esc(b.label.replace(/\n/g, '/'))}" placeholder="例：赤">
+                <input type="text" data-bump-label="${i}" value="${esc(b.label.replace(/\n/g, '/'))}" placeholder="例：赤 / RGB / ピンク青">
+                ${perCharUi}
               </div>
               ${buildColorPaletteHtml(b.color, `data-bump-color="${i}"`)}
               ${buildItemDetailHtml(b, { idAttr: `bump:${i}`, defaultFs: state.fontSizes?.bump || 20, minFs: 8, maxFs: 28 })}
@@ -3908,6 +4483,50 @@
       });
     });
 
+    pane.querySelectorAll('[data-bump-perchar]').forEach(el => {
+      el.addEventListener('change', e => {
+        const i = Number(e.target.dataset.bumpPerchar);
+        state.bumpButtons[i].perCharColor = e.target.checked;
+        if (!e.target.checked && activeBumpCharPick?.bumpIdx === i) activeBumpCharPick = null;
+        renderEditorBump();
+        renderPreview();
+      });
+    });
+
+    pane.querySelectorAll('[data-bump-charpick]').forEach(el => {
+      el.addEventListener('click', e => {
+        const [bIdx, cIdx] = e.currentTarget.dataset.bumpCharpick.split(':').map(Number);
+        if (activeBumpCharPick && activeBumpCharPick.bumpIdx === bIdx && activeBumpCharPick.charIdx === cIdx) {
+          activeBumpCharPick = null;
+        } else {
+          activeBumpCharPick = { bumpIdx: bIdx, charIdx: cIdx };
+        }
+        renderEditorBump();
+      });
+    });
+
+    pane.querySelectorAll('[data-bump-charcol]').forEach(el => {
+      el.addEventListener('click', e => {
+        const [bIdx, cIdx] = e.currentTarget.dataset.bumpCharcol.split(':').map(Number);
+        const ck = e.currentTarget.dataset.colorPick;
+        const b = state.bumpButtons[bIdx];
+        b.charColors = Array.isArray(b.charColors) ? b.charColors : [];
+        b.charColors[cIdx] = ck;
+        renderEditorBump();
+        renderPreview();
+      });
+    });
+
+    pane.querySelectorAll('[data-bump-charauto]').forEach(el => {
+      el.addEventListener('click', e => {
+        const [bIdx, cIdx] = e.currentTarget.dataset.bumpCharauto.split(':').map(Number);
+        const b = state.bumpButtons[bIdx];
+        if (Array.isArray(b.charColors)) b.charColors[cIdx] = '';
+        renderEditorBump();
+        renderPreview();
+      });
+    });
+
     pane.querySelectorAll('[data-bump-toggle]').forEach(el => {
       el.addEventListener('click', e => {
         const i = Number(e.currentTarget.dataset.bumpToggle);
@@ -3919,8 +4538,13 @@
 
     pane.querySelectorAll('[data-bump-label]').forEach(el => {
       el.addEventListener('input', e => {
-        state.bumpButtons[Number(e.target.dataset.bumpLabel)].label = e.target.value.replace(/\//g, '\n');
+        const i = Number(e.target.dataset.bumpLabel);
+        state.bumpButtons[i].label = e.target.value.replace(/\//g, '\n');
         renderPreview();
+      });
+      el.addEventListener('change', e => {
+        const i = Number(e.target.dataset.bumpLabel);
+        if (state.bumpButtons[i].perCharColor) renderEditorBump();
       });
     });
 
@@ -4633,6 +5257,7 @@
     renderEditorControls();
     renderEditorFreeBoxes();
     renderEditorNotes();
+    if (typeof renderContrastRailControls === 'function') renderContrastRailControls();
   }
 
   // ==================== TABS ====================
@@ -4853,11 +5478,38 @@
   document.getElementById('btnThemeDark').addEventListener('click', () => { state.theme = 'dark'; renderPreview(); });
   document.getElementById('btnThemeLight').addEventListener('click', () => { state.theme = 'light'; renderPreview(); });
 
+  async function encodeStateToCompressedHash(obj) {
+    const json = JSON.stringify(obj);
+    if (typeof CompressionStream === 'function') {
+      try {
+        const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
+        const buf = await new Response(stream).arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return '#z=' + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (_) {}
+    }
+    return '#s=' + encodeStateToHash(obj);
+  }
+
+  async function decodeStateFromCompressedHash(str) {
+    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const text = await new Response(stream).text();
+    return JSON.parse(text);
+  }
+
   document.getElementById('btnExportCurrent').addEventListener('click', async () => {
     try {
       stampSavedDate();
       const suffix = state.theme === 'dark' ? 'dark' : 'light';
-      await exportPng(state.theme, `${safeFilename(state.title)}_${suffix}.png`);
+      const dateStr = formatDateCompact();
+      await exportPng(state.theme, `${safeFilename(state.title)}_${dateStr}_${suffix}.png`);
       showToast(`${state.theme === 'dark' ? 'ダーク版' : 'ライト版'}PNGを保存しました`);
     } catch (e) {
       showToast('PNGの保存に失敗しました');
@@ -4874,10 +5526,11 @@
       }
       const xmlStr = `<?xml version="1.0" encoding="UTF-8"?>\n${svgStr}`;
       const suffix = state.theme === 'dark' ? 'dark' : 'light';
+      const dateStr = formatDateCompact();
       const blob = new Blob([xmlStr], { type: 'image/svg+xml;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `${safeFilename(state.title)}_${suffix}.svg`;
+      a.download = `${safeFilename(state.title)}_${dateStr}_${suffix}.svg`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -4892,9 +5545,10 @@
     try {
       stampSavedDate();
       const base = safeFilename(state.title);
-      await exportPng('dark', `${base}_dark.png`);
+      const dateStr = formatDateCompact();
+      await exportPng('dark', `${base}_${dateStr}_dark.png`);
       await new Promise(r => setTimeout(r, 350));
-      await exportPng('light', `${base}_light.png`);
+      await exportPng('light', `${base}_${dateStr}_light.png`);
       showToast('ダーク版・ライト版のPNGを2枚保存しました！');
     } catch (e) {
       showToast('PNGの保存に失敗しました');
@@ -4909,12 +5563,12 @@
 
   document.getElementById('btnShareUrl').addEventListener('click', async () => {
     stampSavedDate();
-    const hash = '#s=' + encodeStateToHash(state);
+    const hash = await encodeStateToCompressedHash(state);
     history.replaceState(null, '', hash);
     const fullUrl = location.href;
     try {
       await navigator.clipboard.writeText(fullUrl);
-      showToast('今の設定が入った共有URLをコピーしました！');
+      showToast('今の設定を埋め込んだ共有URLをコピーしました！（開くと自動復元されます）');
     } catch (e) {
       prompt('このURLをコピーして共有してください:', fullUrl);
     }
@@ -4922,10 +5576,11 @@
 
   document.getElementById('btnSaveJson').addEventListener('click', () => {
     stampSavedDate();
+    const dateStr = formatDateCompact();
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `${safeFilename(state.title)}_preset.json`;
+    a.download = `${safeFilename(state.title)}_${dateStr}_preset.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -4995,6 +5650,131 @@
     loadPresetFile(jsonFile);
   });
 
+  // ==================== CONTRAST CONTROL RAIL ====================
+  function renderContrastRailControls() {
+    const cs = getContrastSettings();
+    const btn = document.getElementById('btnContrastToggle');
+    const sel = document.getElementById('selContrastMethod');
+    const secWrap = document.getElementById('contrastExcludeSections');
+    const colWrap = document.getElementById('contrastExcludeColors');
+
+    if (btn) {
+      btn.classList.toggle('active', cs.enabled);
+      btn.textContent = cs.enabled ? '補正：ON' : '補正：OFF';
+    }
+    if (sel) {
+      sel.value = cs.method || 'apca';
+      sel.disabled = !cs.enabled;
+      sel.style.opacity = cs.enabled ? '1' : '0.45';
+    }
+
+    if (secWrap) {
+      secWrap.innerHTML = CONTRAST_SECTIONS.map(s => {
+        const checked = (cs.excludeSections || []).includes(s.key);
+        return `<label class="rail-check-lbl">
+          <input type="checkbox" data-cs-exsec="${s.key}" ${checked ? 'checked' : ''}>
+          ${s.label}
+        </label>`;
+      }).join('');
+      secWrap.querySelectorAll('[data-cs-exsec]').forEach(el => {
+        el.addEventListener('change', e => {
+          state.contrastSettings = { ...getContrastSettings() };
+          const set = new Set(state.contrastSettings.excludeSections || []);
+          if (e.target.checked) set.add(e.target.dataset.csExsec);
+          else set.delete(e.target.dataset.csExsec);
+          state.contrastSettings.excludeSections = Array.from(set);
+          renderPreview();
+        });
+      });
+    }
+
+    if (colWrap) {
+      const excl = new Set(cs.excludeColors || []);
+      colWrap.innerHTML = COLOR_KEYS.map(k => {
+        const d = COLOR_DEFS[k];
+        const bg = d.bar === 'none' ? '#666' : d.bar;
+        const isEx = excl.has(k);
+        return `<button type="button" class="rail-color-chip ${isEx ? 'excluded' : ''}" data-cs-excol="${k}" style="background:${bg};" title="${d.name}：${isEx ? '補正除外中（クリックで戻す）' : 'クリックで補正から除外'}">${d.char}</button>`;
+      }).join('');
+      colWrap.querySelectorAll('[data-cs-excol]').forEach(el => {
+        el.addEventListener('click', e => {
+          const ck = e.currentTarget.dataset.csExcol;
+          state.contrastSettings = { ...getContrastSettings() };
+          const set = new Set(state.contrastSettings.excludeColors || []);
+          if (set.has(ck)) set.delete(ck);
+          else set.add(ck);
+          state.contrastSettings.excludeColors = Array.from(set);
+          renderContrastRailControls();
+          renderPreview();
+        });
+      });
+    }
+  }
+
+  document.getElementById('btnContrastToggle')?.addEventListener('click', () => {
+    state.contrastSettings = { ...getContrastSettings(), enabled: !getContrastSettings().enabled };
+    renderContrastRailControls();
+    renderPreview();
+    showToast(`コントラスト自動補正を ${state.contrastSettings.enabled ? 'ON' : 'OFF'} にしました`);
+  });
+
+  document.getElementById('selContrastMethod')?.addEventListener('change', e => {
+    state.contrastSettings = { ...getContrastSettings(), method: e.target.value };
+    renderPreview();
+  });
+
+  // ==================== MOBILE VIEW SWITCHER ====================
+  function setMobileView(view) {
+    document.body.setAttribute('data-mobile-view', view);
+    document.querySelectorAll('#mobileViewBar .mobile-view-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mview === view);
+    });
+    if (view === 'preview') {
+      requestAnimationFrame(() => applyPreviewZoom());
+    }
+  }
+
+  document.querySelectorAll('#mobileViewBar .mobile-view-btn').forEach(btn => {
+    btn.addEventListener('click', () => setMobileView(btn.dataset.mview));
+  });
+
+  // ==================== SHARED URL HASH LOADER (#z= gzip & #s= legacy) ====================
+  async function loadStateFromLocationHash(showNotice = false) {
+    const h = location.hash || '';
+    if (h.startsWith('#z=')) {
+      try {
+        const parsed = await decodeStateFromCompressedHash(h.slice(3));
+        state = mergeWithDefaults(parsed);
+        selectedFreeBoxId = null;
+        lastCommittedJson = JSON.stringify(state);
+        renderAllEditors();
+        renderContrastRailControls();
+        renderPreview();
+        if (showNotice) showToast('共有URLから設定を読み込みました！');
+        return true;
+      } catch (e) {
+        console.warn('圧縮共有URLの読み込み失敗:', e);
+      }
+    } else if (h.startsWith('#s=')) {
+      try {
+        const parsed = decodeStateFromHash(h.slice(3));
+        state = mergeWithDefaults(parsed);
+        selectedFreeBoxId = null;
+        lastCommittedJson = JSON.stringify(state);
+        renderAllEditors();
+        renderContrastRailControls();
+        renderPreview();
+        if (showNotice) showToast('共有URLから設定を読み込みました！');
+        return true;
+      } catch (e) {
+        console.warn('共有URLの読み込み失敗:', e);
+      }
+    }
+    return false;
+  }
+
+  window.addEventListener('hashchange', () => { loadStateFromLocationHash(true); });
+
   // Sync custom amber-left / white-right slider track fills
   function syncSliderFill(el) {
     if (!el || el.classList.contains('oklch-range')) return;
@@ -5017,10 +5797,14 @@
 
   // Init
   renderAllEditors();
+  renderContrastRailControls();
   syncAllSliderFills();
   renderPreview();
   applyPreviewZoom();
   updateHistoryButtons();
+  if (location.hash && (location.hash.startsWith('#z=') || location.hash.startsWith('#s='))) {
+    loadStateFromLocationHash(true);
+  }
 })();
 </script>
 </body>
